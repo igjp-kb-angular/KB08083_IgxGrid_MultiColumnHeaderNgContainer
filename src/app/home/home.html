@@ -1,0 +1,25 @@
+<div style="padding: 24px">
+  <igx-grid [data]="data()" primaryKey="id">
+    <ng-container>
+      @for (column of headerData; track column.field) {
+        @if (!column.children) {
+          <igx-column [header]="column.field" [field]="column.field"></igx-column>
+        } @else {
+          <igx-column-group [header]="column.field">
+            @for (childColumn of column.children; track childColumn.field) {
+              @if (!childColumn.children) {
+                <igx-column [header]="childColumn.field" [field]="childColumn.field"></igx-column>
+              } @else {
+                <igx-column-group [header]="childColumn.field">
+                  @for (grandChildColumn of childColumn.children; track grandChildColumn.field) {
+                    <igx-column [header]="grandChildColumn.field" [field]="grandChildColumn.field"></igx-column>
+                  }
+                </igx-column-group>
+              }
+            }
+          </igx-column-group>
+        }
+      }
+    </ng-container>
+  </igx-grid>
+</div>
